@@ -11,18 +11,21 @@ class Program
         Random rnd = new Random();
         for (int i = 0; i < size; i++) array[i] = rnd.Next(1, 100);
 
-        Stopwatch sw1 = Stopwatch.StartNew();
+        
+        Stopwatch sw1 = Stopwatch.StartNew();  // Запускаем секундомер ДО цикла
         long sum1 = 0;
         for (int i = 0; i < array.Length; i++) sum1 += array[i];
-        sw1.Stop();
+        sw1.Stop();  // Останавливаем ПОСЛЕ цикла
 
-        Stopwatch sw2 = Stopwatch.StartNew();
+        
+        Stopwatch sw2 = Stopwatch.StartNew();  // Запускаем секундомер ДО цикла
         long sum2 = 0;
         object locker = new object();
-        Parallel.For(0, array.Length, i => {
+        Parallel.For(0, array.Length, i =>
+        {
             lock (locker) sum2 += array[i];
         });
-        sw2.Stop();
+        sw2.Stop();  
 
         Console.WriteLine($"Обычный цикл: сумма={sum1}, время={sw1.ElapsedMilliseconds} мс");
         Console.WriteLine($"Parallel.For: сумма={sum2}, время={sw2.ElapsedMilliseconds} мс");

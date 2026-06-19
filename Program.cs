@@ -12,12 +12,12 @@ class Program
         for (int i = 0; i < size; i++) array[i] = rnd.Next(1, 100);
 
         
-        Stopwatch sw1 = Stopwatch.StartNew();  // Запускаем секундомер ДО цикла
+        Stopwatch sw1 = Stopwatch.StartNew();  
         long sum1 = 0;
         for (int i = 0; i < array.Length; i++) sum1 += array[i];
         sw1.Stop();  
 
-        Stopwatch sw2 = Stopwatch.StartNew();  // Запускаем секундомер ДО цикла
+        Stopwatch sw2 = Stopwatch.StartNew();  
         long sum2 = 0;
         object locker = new object();
         Parallel.For(0, array.Length, i =>

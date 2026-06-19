@@ -15,7 +15,7 @@ class Program
         Stopwatch sw1 = Stopwatch.StartNew();  // Запускаем секундомер ДО цикла
         long sum1 = 0;
         for (int i = 0; i < array.Length; i++) sum1 += array[i];
-        sw1.Stop();  // Останавливаем ПОСЛЕ цикла
+        sw1.Stop();  
 
         Stopwatch sw2 = Stopwatch.StartNew();  // Запускаем секундомер ДО цикла
         long sum2 = 0;
